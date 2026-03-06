@@ -63,11 +63,19 @@ std::vector<Book*> SearchEngine::searchByAuthor(const std::string& query) const 
 
 std::vector<Book*> SearchEngine::filterByGenre(const std::string& genre) const {
     std::vector<Book*> results;
+
+    std::string q = genre;
+    std::transform(q.begin(), q.end(), q.begin(), ::tolower);
+
     for (auto& book : catalog_) {
-        if (book.getGenre() == genre) {
+        std::string g = book.getGenre();
+        std::transform(g.begin(), g.end(), g.begin(), ::tolower);
+
+        if (g == q) {
             results.push_back(const_cast<Book*>(&book));
         }
     }
+
     return results;
 }
 
